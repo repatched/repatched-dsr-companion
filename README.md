@@ -1,6 +1,6 @@
 # REPATCHED Companion Mod (Dark Souls: Remastered)
 
-Source code for the **REPATCHED Companion Mod** and its standalone launcher for *Dark Souls: Remastered* (v1.03). Built in Python using [Soulstruct](https://github.com/Grimrukh/soulstruct).
+Source code for the **REPATCHED Companion Mod** and its standalone launcher for *Dark Souls: Remastered* (v1.03). The launcher is built in Python using [Soulstruct](https://github.com/Grimrukh/soulstruct), alongside a C++ `dinput8.dll` proxy.
 
 > **Offline play only.** Do not take modded files or saves into online multiplayer. Always back up your saves before patching (`Documents\NBGI\DARK SOULS REMASTERED`).
 
@@ -12,27 +12,31 @@ Source code for the **REPATCHED Companion Mod** and its standalone launcher for 
 - One-click **Patch** and **Restore to Vanilla**
 - Built-in **Open Log** and **Report a Bug** buttons
 
+## Repository Structure
+- `repatched_launcher.py` — Standalone GUI launcher for patching and restoring game files
+- `repatched_minimal_msb.py` — MSB patching script
+- `src/` — C++ source for the `dinput8.dll` proxy (`companion.cpp`, `proxy.cpp`, `log.h`)
+- `CMakeLists.txt` & `dinput8.def` — CMake build configuration and DLL export definitions
+- `build.bat` — Builds `dinput8.dll`
+- `build_exe.bat` — Packages `repatched_launcher.py` into a standalone `.exe`
+
 ## Running from Source
-1. Install Python 3.x.
-2. Install dependencies:
+1. Install Python 3.x and `soulstruct`:
    ```bash
-   pip install -r requirements.txt
+   pip install soulstruct
    ```
-   *(Main dependency: `soulstruct`)*
-3. Run the launcher script:
+2. Run the launcher script:
    ```bash
-   python launcher.py
+   python repatched_launcher.py
    ```
 
-## Building the Standalone Executable (Windows)
-The compiled `Repatched Launcher.exe` distributed on Nexus Mods is packaged from this source using PyInstaller:
+## Building (Windows)
 
-```bash
-pip install pyinstaller
-pyinstaller --onefile --noconsole --name "Repatched Launcher" launcher.py
-```
+### 1. Build `dinput8.dll`
+Run `build.bat` (uses `CMakeLists.txt`, `dinput8.def`, and `src/`).
 
-The built executable will appear in the `dist/` folder.
+### 2. Build the Standalone Launcher (`Repatched Launcher.exe`)
+Run `build_exe.bat`, which packages `repatched_launcher.py` using PyInstaller. The compiled executable is output to the `dist/` folder.
 
 ## Usage
 1. Close *Dark Souls: Remastered*.
